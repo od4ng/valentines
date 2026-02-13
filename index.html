@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentines❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body {
+          margin:0; font-family:'Montserrat', sans-serif;
+          overflow-x:hidden; background:linear-gradient(-45deg,#ff758c,#ff7eb3,#fad0c4,#ff9a9e);
+          background-size:400% 400%; animation:gradientMove 15s ease infinite;
+          color:white; display:flex; justify-content:center; align-items:center;
+          min-height:100vh; position:relative; cursor:default;
+      }
+      @keyframes gradientMove {0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+
+      .section { min-height:100vh; display:none; justify-content:center; align-items:center; flex-direction:column; text-align:center; padding:20px; animation:fadeIn 1.2s ease forwards; }
+      .section.active{ display:flex; }
+      @keyframes fadeIn { from{opacity:0; transform:scale(0.95);} to{opacity:1; transform:scale(1);} }
+
+      .card { background:rgba(255 255 255 /0.15); backdrop-filter:blur(15px); padding:40px; border-radius:25px; box-shadow:0 15px 40px rgba(0,0,0,0.3); max-width:600px; color:white; text-align:center; position:relative; }
+
+      #envelopeImg { width:220px; cursor:pointer; border-radius:15px; transition: transform 1s ease; }
+      #envelopeImg.open { transform:rotateX(180deg) scale(1.05); }
+
+      button,#yesBtn,#noBtn { padding:12px 35px; border:none; border-radius:50px; cursor:pointer; font-size:16px; transition:0.3s ease; font-weight:600; outline:none; }
+      button:hover { transform:scale(1.1); background:#ff4e50; color:white; }
+      button { background:white; color:#ff4e50; margin-top:15px; }
+
+      #yesBtn { background:linear-gradient(45deg,#ff4e50,#ff758c); color:white; box-shadow:0 0 20px #ff4e50; margin-top:25px; animation:pulseBtn 2s infinite; }
+      @keyframes pulseBtn{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+
+      #noBtn {
+          position: absolute;
+          background: linear-gradient(45deg, #ff758c, #ff4e50);
+          color: white;
+          padding: 12px 35px;
+          border-radius: 50px;
+          cursor: pointer;
+          font-size: 16px;
+          font-weight: 600;
+          box-shadow: 0 0 15px #ff4e50;
+          transition: left 0.3s ease, top 0.3s ease;
+      }
+
+      #typewriter{ font-size:1.25rem; line-height:1.6; font-weight:400; min-height:120px; }
+
+      .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px; margin-top:20px; }
+      .gallery img { width:100%; border-radius:15px; transition:0.6s; box-shadow:0 8px 20px rgba(0,0,0,0.3); opacity:0; transform:translateY(30px); cursor:pointer; }
+      .gallery img.show { opacity:1; transform:translateY(0); }
+
+      .final-card { background:rgba(255 255 255 /0.2); backdrop-filter:blur(25px); border-radius:30px; padding:50px 40px; max-width:600px; box-shadow:0 0 20px rgba(255,105,180,0.6),0 0 40px rgba(255,182,193,0.4); color:white; position:relative; overflow:visible; }
+      .heart-icon { font-size:80px; animation:heartbeat 1.2s infinite; margin-bottom:20px; filter:drop-shadow(0 0 5px #ff4e50); }
+      @keyframes heartbeat {0%,100%{transform:scale(1);}50%{transform:scale(1.3);}}
+
+      .floating-heart, .floating-petal, .sparkle { position:fixed; font-size:20px; opacity:0.7; pointer-events:none; user-select:none; animation-timing-function:linear; }
+      @keyframes floatUpSlow {0%{transform:translateY(0) rotate(0deg); opacity:0.7;}100%{transform:translateY(-110vh) rotate(360deg); opacity:0;} }
+      @keyframes fall{ to{transform:translateY(100vh) rotate(360deg); opacity:0;} }
+
+      #countdown { font-size:4rem; margin-bottom:20px; }
+
+  </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+      <source src="music.mp3" type="audio/mpeg">
+      </audio>
+
+      <div class="section active" id="mainSection">
+          <div class="card">
+            <h1 style="font-family:'Playfair Display', serif;">You got Valentine's Envelope❤️</h1>
+            <p>From your Handsome Boyfriend😚</p>
+            <img src="images/envelope.jpg" alt="Valentine Envelope" id="envelopeImg" onclick="openHeart()">
+            <p><button onclick="openHeart()">Tap the Envelope</button></p>
+        </div>
+    </div>
+
+    <div class="section" id="messageSection">
+      <div class="card">
+        <p id="typewriter"></p>
+    </div>
+</div>
+
+<div class="section" id="gallerySection">
+  <div class="card">
+    <h2 style="font-family:'Playfair Display', serif;">Our Memories 📸</h2>
+    <div class="gallery">
+      <img src="images/img1.jpg" alt="Memory 1">
+      <img src="images/img2.jpg" alt="Memory 2">
+      <img src="images/img3.jpg" alt="Memory 3">
+      <img src="images/img4.jpg" alt="Memory 4">
+  </div>
+</div>
+</div>
+
+<div class="section" id="countdownSection">
+  <div class="card">
+    <div id="countdown"></div>
+    <p>Get ready for the big question... ❤️</p>
+</div>
+</div>
+
+<div class="section" id="finalSection">
+  <div class="final-card">
+    <div class="heart-icon">❤️</div>
+    <h2 id="finalMessage">Will you be my Valentine?❤️</h2>
+    <div style="display:flex; justify-content:center; gap:20px; flex-wrap:wrap; position:relative;">
+      <button id="yesBtn" onclick="sheSaysYes()">YES 🤍</button>
+      <button id="noBtn">NO 😅</button>
+  </div>
+</div>
+</div>
+
+<div id="floatingContainer"></div>
+
+<script>
+    const sections=document.querySelectorAll(".section");
+    const envelopeImg=document.getElementById("envelopeImg");
+    const typewriter=document.getElementById("typewriter");
+    const bgMusic=document.getElementById("bgMusic");
+    const floatingContainer=document.getElementById("floatingContainer");
+    const galleryImgs=document.querySelectorAll(".gallery img");
+    const countdownEl=document.getElementById("countdown");
+    const noBtn=document.getElementById("noBtn");
+
+    function showSection(id){ sections.forEach(s=>s.classList.remove("active")); document.getElementById(id).classList.add("active"); }
+
+    function openHeart(){
+      envelopeImg.classList.add("open");
+      bgMusic.volume=0.15; bgMusic.play();
+      explodeHearts();
+      showSection("messageSection");
+      typeWriterMessage();
+  }
+
+  function explodeHearts(){
+      for(let i=0;i<40;i++){
+        const heart=document.createElement("div");
+        heart.classList.add("floating-heart");
+        heart.innerHTML="❤️";
+        heart.style.left="50%";
+        heart.style.top="50%";
+        heart.style.setProperty("--x",(Math.random()*500-250)+"px");
+        heart.style.setProperty("--y",(Math.random()*500-250)+"px");
+        heart.style.animation="explode 1.2s ease forwards";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),1200);
+    }
+}
+
+const text="Mahal!, loving you is my favorite adventure. Every smile of yours lights up my world. Every moment with you feels magical… I can’t stop thinking about your lips 😘… And today, I just want to ask you something special...";
+let i=0;
+function typeWriterMessage(){
+  if(i<text.length){ typewriter.innerHTML+=text.charAt(i); i++; setTimeout(typeWriterMessage,40);}
+  else{ setTimeout(()=>{ showSection("gallerySection"); animateGallery(); },1500); }
+}
+
+function animateGallery(){
+  let delay=0;
+  galleryImgs.forEach(img=>{
+    setTimeout(()=> img.classList.add("show"), delay);
+    delay+=500;
+});
+  setTimeout(()=> startCountdown(), delay+1000);
+}
+
+function startCountdown(){
+  showSection("countdownSection");
+  let count=3;
+  countdownEl.innerText=count;
+  const interval=setInterval(()=>{
+    count--;
+    if(count>0){ countdownEl.innerText=count; }
+    else{
+      clearInterval(interval);
+      showSection("finalSection");
+      startFloatingElements();
+  }
+},1000);
+}
+
+function startFloatingElements(){
+  const petals=["🌸","🌺","🌷","🌹"], hearts=["❤️","💖","💕"], naughty=["💋","😏","🥰"];
+  setInterval(()=>{
+    const r=Math.random();
+    const elem=document.createElement("div");
+    if(r<0.33) elem.classList.add("floating-petal"), elem.textContent=petals[Math.floor(Math.random()*petals.length)];
+    else if(r<0.66) elem.classList.add("floating-heart"), elem.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+    else elem.classList.add("floating-heart"), elem.textContent=naughty[Math.floor(Math.random()*naughty.length)];
+    elem.style.left=Math.random()*100+"vw";
+    elem.style.fontSize=(Math.random()*25+15)+"px";
+    elem.style.animationDuration=(Math.random()*12+8)+"s";
+    elem.style.animationName="floatUpSlow";
+    floatingContainer.appendChild(elem);
+    setTimeout(()=>elem.remove(),13000);
+},400);
+}
+
+function sheSaysYes(){
+  document.getElementById("yesBtn").style.display="none";
+  document.getElementById("finalMessage").innerText="You unlocked my heart ❤️\nHappy Valentine's Day, Mahal! 😘\nSee You Tomorrow!";
+  explodeHearts();
+  createConfetti();
+}
+
+function createConfetti(){
+  for(let i=0;i<100;i++){
+    const confetti=document.createElement("div");
+    confetti.innerHTML="🎉";
+    confetti.style.position="fixed";
+    confetti.style.left=Math.random()*100+"vw";
+    confetti.style.top=Math.random()*100+"vh";
+    confetti.style.fontSize=(Math.random()*20+10)+"px";
+    confetti.style.animation="fall 3s linear forwards";
+    document.body.appendChild(confetti);
+    setTimeout(()=>confetti.remove(),3000);
+}
+}
+
+/* HEART CURSOR TRAIL */
+document.addEventListener('mousemove',e=>{
+  for(let j=0;j<2;j++){
+    const trail=document.createElement('div');
+    trail.textContent=['❤️','💖','💕','💋','😘'][Math.floor(Math.random()*5)];
+    trail.style.position='fixed';
+    trail.style.left=(e.clientX+Math.random()*10-5)+'px';
+    trail.style.top=(e.clientY+Math.random()*10-5)+'px';
+    trail.style.fontSize='16px';
+    trail.style.opacity='0.7';
+    trail.style.pointerEvents='none';
+    floatingContainer.appendChild(trail);
+    trail.style.transition='all 1s ease-out';
+    setTimeout(()=>{ trail.style.opacity='0'; trail.remove(); },1000);
+}
+});
+
+/* DODGING NO BUTTON */
+function dodgeNoButton() {
+  const card = noBtn.closest(".final-card");
+  const cardRect = card.getBoundingClientRect();
+  const maxX = cardRect.width - noBtn.offsetWidth;
+  const maxY = cardRect.height - noBtn.offsetHeight;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseenter", dodgeNoButton);
+
+</script>
+</body>
+</html>
